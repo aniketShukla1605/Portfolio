@@ -10,7 +10,15 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const links = ["About", "Projects", "Skills", "Certifications", "Contact"];
+  // const links = ["About", "Projects", "Open Source", "Skills", "Certifications", "Contact"];
+  const links = [
+    { label: "About", id: "about" },
+    { label: "Projects", id: "projects" },
+    { label: "Open Source", id: "opensource" },
+    { label: "Skills", id: "skills" },
+    { label: "Certifications", id: "certifications" },
+    { label: "Contact", id: "contact" },
+  ];
 
   return (
     <nav
@@ -54,9 +62,9 @@ export default function Navbar() {
         className="hidden-mobile"
       >
         {links.map((link) => (
-          <li key={link}>
+          <li key={link.id}>
             <a
-              href={`#${link.toLowerCase()}`}
+              href={`#${link.id}`}
               className="hover-line"
               style={{
                 fontFamily: "'DM Mono', monospace",
@@ -70,7 +78,7 @@ export default function Navbar() {
               onMouseEnter={e => e.target.style.color = "#F5F0E8"}
               onMouseLeave={e => e.target.style.color = "#8A8A8A"}
             >
-              {link}
+              {link.label}
             </a>
           </li>
         ))}
@@ -143,8 +151,8 @@ export default function Navbar() {
           >✕</button>
           {links.map((link, i) => (
             <a
-              key={link}
-              href={`#${link.toLowerCase()}`}
+              key={link.id}
+              href={`#${link.id}`}
               onClick={() => setOpen(false)}
               style={{
                 fontSize: "32px",
@@ -157,7 +165,7 @@ export default function Navbar() {
               onMouseEnter={e => e.target.style.color = "#FF4D1C"}
               onMouseLeave={e => e.target.style.color = "#F5F0E8"}
             >
-              {link}
+              {link.label}
             </a>
           ))}
         </div>

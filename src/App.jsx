@@ -6,6 +6,7 @@ import Projects from "./components/Projects";
 import Skills from "./components/Skills";
 import Certifications from "./components/Certifications";
 import Contact from "./components/Contact";
+import OpenSource from "./components/OpenSource";
 
 function CustomCursor() {
   const [pos, setPos] = useState({ x: -100, y: -100 });
@@ -117,6 +118,7 @@ function App() {
       <MarqueeBand />
       <About />
       <Projects />
+      <OpenSource />
       <Skills />
       <Certifications />
       <Contact />
