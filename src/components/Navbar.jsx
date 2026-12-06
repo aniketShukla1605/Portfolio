@@ -16,7 +16,7 @@ export default function Navbar() {
     { label: "Projects", id: "projects" },
     { label: "Open Source", id: "opensource" },
     { label: "Skills", id: "skills" },
-    { label: "Certifications", id: "certifications" },
+    { label: "Certs", id: "certifications" },
     { label: "Contact", id: "contact" },
   ];
 

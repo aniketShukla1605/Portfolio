@@ -1,7 +1,6 @@
 import { useEffect, useRef } from "react";
 
-const MERGED = "#4DFFB4";
-const PENDING = "#FFD14D";
+const COLORS = ["#FF4D1C", "#4DFFB4", "#FFD14D", "#BD8CF7"];
 
 const contributions = [
   {
@@ -66,8 +65,7 @@ const contributions = [
   },
 ];
 
-function StatusBadge({ status }) {
-  const color = status === "merged" ? MERGED : PENDING;
+function StatusBadge({ status, color }) {
   return (
     <span
       style={{
@@ -98,8 +96,8 @@ function StatusBadge({ status }) {
   );
 }
 
-function ContributionCard({ item }) {
-  const accent = item.status === "merged" ? MERGED : PENDING;
+function ContributionCard({ item, index }) {
+  const accent = COLORS[index % COLORS.length];
 
   return (
     <div className="reveal" style={{ height: "100%", display: "flex" }}>
@@ -146,7 +144,7 @@ function ContributionCard({ item }) {
               marginBottom: "28px",
             }}
           >
-            <StatusBadge status={item.status} />
+            <StatusBadge status={item.status} color={accent} />
             <span
               style={{
                 fontFamily: "'DM Mono', monospace",
@@ -349,14 +347,18 @@ export default function OpenSource() {
       </div>
 
       <div style={{ maxWidth: "1500px", margin: "0 auto" }}>
-        <GroupLabel color={MERGED} count={merged.length}>Merged</GroupLabel>
+        <GroupLabel color="#FF4D1C" count={merged.length}>Merged</GroupLabel>
         <div className="oss-grid" style={{ marginBottom: "64px" }}>
-          {merged.map(item => <ContributionCard key={item.id} item={item} />)}
+          {merged.map(item => (
+            <ContributionCard key={item.id} item={item} index={contributions.indexOf(item)} />
+          ))}
         </div>
 
-        <GroupLabel color={PENDING} count={pending.length}>Pending review</GroupLabel>
+        <GroupLabel color="#FF4D1C" count={pending.length}>Pending review</GroupLabel>
         <div className="oss-grid">
-          {pending.map(item => <ContributionCard key={item.id} item={item} />)}
+          {pending.map(item => (
+            <ContributionCard key={item.id} item={item} index={contributions.indexOf(item)} />
+          ))}
         </div>
 
         {/* GitHub profile link */}
