@@ -176,13 +176,15 @@ body::before {
   box-sizing: border-box;
 }
 
-/* Center the final two cards */
-.projects-grid > :nth-last-child(2):nth-child(3n + 1) {
-  grid-column: 2 / span 2;
-}
+/* Desktop only: center the final two cards */
+@media (min-width: 1024px) {
+  .projects-grid > :nth-last-child(2):nth-child(3n + 1) {
+    grid-column: 2 / span 2;
+  }
 
-.projects-grid > :last-child:nth-child(3n + 2) {
-  grid-column: 4 / span 2;
+  .projects-grid > :last-child:nth-child(3n + 2) {
+    grid-column: 4 / span 2;
+  }
 }
 
 /* Tablet */
@@ -194,7 +196,12 @@ body::before {
 
   .projects-grid > * {
     grid-column: auto;
-    min-height: 380px;
+    min-height: 400px;
+  }
+
+  /* Last card of an odd count spans both columns so it isn't left alone */
+  .projects-grid > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 }
 
@@ -206,19 +213,7 @@ body::before {
   }
 
   .projects-grid > * {
-    grid-column: auto;
-    min-height: 360px;
-  }
-}
-
-@media (max-width: 1023px) {
-  .projects-grid > * {
-    min-height: 400px;
-  }
-}
-
-@media (max-width: 600px) {
-  .projects-grid > * {
+    grid-column: auto !important;
     min-height: 360px;
   }
 }
