@@ -29,6 +29,18 @@ const contributions = [
   },
   {
     id: 3,
+    status: "merged",
+    repo: "Vicente-MD/jev-resilience",
+    pr: 13,
+    title: "add troubleshooting checklist for unscreened responses",
+    description: 
+    "Added a troubleshooting checklist to the README covering keyless configuration, Spring proxy behavior, and fail-open handling, with verified demo responses.",
+    tech: ["Java", "Spring Boot", "Resilience4j"],
+    meta: "Dec 2026",
+    link: "https://github.com/Vicente-MD/jev-resilience/pull/13"
+  },
+  {
+    id: 4,
     status: "pending",
     repo: "TheAlgorithms/Java",
     pr: 7773,
@@ -40,7 +52,7 @@ const contributions = [
     link: "https://github.com/TheAlgorithms/Java/pull/7773",
   },
   {
-    id: 4,
+    id: 5,
     status: "pending",
     repo: "iluwatar/java-design-patterns-vuepress-web",
     pr: 122,
@@ -52,7 +64,7 @@ const contributions = [
     link: "https://github.com/iluwatar/java-design-patterns-vuepress-web/pull/122",
   },
   {
-    id: 5,
+    id: 6,
     status: "pending",
     repo: "Dheeraj07-cmd/OmnibusAI",
     pr: 1,
@@ -62,7 +74,7 @@ const contributions = [
     tech: ["Spring Boot", "OAuth 2.0", "Java", "React"],
     meta: "+1,113 −9 · 22 files",
     link: "https://github.com/Dheeraj07-cmd/OmnibusAI/pull/1",
-  },
+  }
 ];
 
 function StatusBadge({ status, color }) {
